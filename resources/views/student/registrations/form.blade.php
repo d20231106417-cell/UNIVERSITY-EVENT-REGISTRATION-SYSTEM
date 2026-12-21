@@ -1,0 +1,21 @@
+<form method="POST" action="{{ $formAction }}" class="max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[.02] sm:p-8">
+    @csrf
+    @if ($formMethod !== 'POST')
+        @method($formMethod)
+    @endif
+
+    @if ($errors->any())
+        <div class="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert"><p class="font-semibold">Please correct the highlighted details.</p><ul class="mt-2 list-inside list-disc">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+    @endif
+
+    <div class="grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2"><label for="event_name" class="mb-2 block text-sm font-semibold text-slate-700">Event name</label><input id="event_name" name="event_name" type="text" maxlength="200" required value="{{ old('event_name', $registration->event_name) }}" class="form-field" placeholder="e.g. Campus Innovation Day">@error('event_name')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div class="sm:col-span-2"><label for="event_details" class="mb-2 block text-sm font-semibold text-slate-700">Event details</label><textarea id="event_details" name="event_details" rows="4" maxlength="3000" required class="form-field" placeholder="Describe the event, its purpose, activities, venue, or any information the reviewer should know.">{{ old('event_details', $registration->event_details) }}</textarea>@error('event_details')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div><label for="registration_date" class="mb-2 block text-sm font-semibold text-slate-700">Registration date</label><input id="registration_date" name="registration_date" type="date" required value="{{ old('registration_date', $registration->registration_date?->format('Y-m-d')) }}" class="form-field">@error('registration_date')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div><label for="participant_name" class="mb-2 block text-sm font-semibold text-slate-700">Participant name</label><input id="participant_name" name="participant_name" type="text" maxlength="255" required value="{{ old('participant_name', $registration->participant_name) }}" class="form-field" placeholder="Full name">@error('participant_name')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div><label for="participant_student_id" class="mb-2 block text-sm font-semibold text-slate-700">Student ID <span class="font-normal text-slate-400">(optional)</span></label><input id="participant_student_id" name="participant_student_id" type="text" maxlength="50" value="{{ old('participant_student_id', $registration->participant_student_id) }}" class="form-field" placeholder="Student ID">@error('participant_student_id')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div><label for="participant_email" class="mb-2 block text-sm font-semibold text-slate-700">Participant email <span class="font-normal text-slate-400">(optional)</span></label><input id="participant_email" name="participant_email" type="email" maxlength="255" value="{{ old('participant_email', $registration->participant_email) }}" class="form-field" placeholder="name@university.edu">@error('participant_email')<span class="field-error">{{ $message }}</span>@enderror</div>
+        <div><label for="participant_phone" class="mb-2 block text-sm font-semibold text-slate-700">Phone <span class="font-normal text-slate-400">(optional)</span></label><input id="participant_phone" name="participant_phone" type="tel" maxlength="30" value="{{ old('participant_phone', $registration->participant_phone) }}" class="form-field" placeholder="Phone number">@error('participant_phone')<span class="field-error">{{ $message }}</span>@enderror</div>
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3"><button type="submit" class="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800">{{ $formMethod === 'POST' ? 'Submit registration' : 'Save changes' }}</button><a href="{{ route('student.registrations.index') }}" class="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">Cancel</a></div>
+</form>

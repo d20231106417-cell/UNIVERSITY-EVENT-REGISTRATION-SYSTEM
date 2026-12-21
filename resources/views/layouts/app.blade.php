@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/univents-favicon.png') }}">
     <title>@yield('title', 'Dashboard') · UniVents</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -17,6 +18,9 @@
         <div class="mt-12 px-3 text-[11px] font-bold uppercase tracking-[.18em] text-blue-300">Workspace</div>
         <nav class="mt-3 flex flex-col gap-1">
             <a href="{{ route($homeRoute) }}" class="flex items-center gap-3 rounded-xl bg-white/12 px-3 py-3 text-sm font-semibold text-white"><span class="nav-icon" aria-hidden="true">⌂</span> Dashboard</a>
+            @if (auth()->user()->role === 'student')
+                <a href="{{ route('student.registrations.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"><span class="nav-icon" aria-hidden="true">▤</span> My registrations</a>
+            @endif
         </nav>
         <div class="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4">
             <p class="text-xs font-semibold text-blue-200">SIGNED IN AS</p>

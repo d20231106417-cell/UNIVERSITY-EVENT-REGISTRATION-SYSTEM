@@ -29,14 +29,11 @@ class DashboardController extends Controller
             ->groupBy('status')
             ->pluck('aggregate', 'status');
 
-        $recentRegistrations = $student->eventRegistrations()
-            ->latest()
-            ->limit(5)
-            ->get();
-
         return view('dashboards.student', [
             'registrationCounts' => $registrationCounts,
-            'recentRegistrations' => $recentRegistrations,
+            'registration' => new EventRegistration,
+            'formAction' => route('student.registrations.store'),
+            'formMethod' => 'POST',
         ]);
     }
 

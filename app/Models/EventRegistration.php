@@ -12,6 +12,7 @@ class EventRegistration extends Model
 
     protected $fillable = [
         'event_name',
+        'event_details',
         'registration_date',
         'participant_name',
         'participant_student_id',

@@ -4,11 +4,6 @@
             <span class="brand-image-wrap"><img src="{{ asset('images/univents-logo.png') }}" alt=""></span>
             <span class="landing-brand-name">UniVents</span>
         </a>
-        <nav class="landing-nav" aria-label="Main navigation">
-            <a href="{{ route('home') }}">Home</a>
-            <a href="#features">Events</a>
-            <a href="#about">About</a>
-        </nav>
     </header>
 
     <div class="landing-copy" id="about">

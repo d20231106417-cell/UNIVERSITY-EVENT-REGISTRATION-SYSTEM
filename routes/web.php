@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\StudentEventRegistrationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AuthController::class, 'create'])->name('home');
@@ -26,6 +27,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/student/home', [DashboardController::class, 'student'])
         ->middleware('role:student')
         ->name('student.home');
+
+    Route::resource('student/registrations', StudentEventRegistrationController::class)
+        ->only(['index', 'show', 'create', 'store', 'edit', 'update', 'destroy'])
+        ->middleware('role:student')
+        ->names('student.registrations');
 
     Route::get('/admin/home', [DashboardController::class, 'admin'])
         ->middleware('role:admin')

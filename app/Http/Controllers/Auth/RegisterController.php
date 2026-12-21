@@ -29,7 +29,7 @@ class RegisterController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => $validated['password'],
-        ]);
+        ])->refresh();
 
         Auth::login($student);
         $request->session()->regenerate();

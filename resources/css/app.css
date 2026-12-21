@@ -21,9 +21,6 @@ body { margin: 0; }
 .brand-image-wrap { display: inline-flex; width: 56px; height: 42px; flex: 0 0 auto; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgb(255 255 255 / 72%); border-radius: 10px; background: #fff; padding: 2px; box-shadow: 0 5px 18px rgb(3 19 48 / 22%); }
 .brand-image-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .landing-brand-name { font-size: 1.15rem; font-weight: 750; letter-spacing: -.025em; }
-.landing-nav { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 34px); }
-.landing-nav a { color: rgb(255 255 255 / 82%); font-size: .88rem; font-weight: 600; text-decoration: none; transition: color .15s ease; }
-.landing-nav a:hover, .landing-nav a:focus-visible { color: #fff; }
 .landing-copy { max-width: 680px; margin-top: clamp(44px, 8vh, 84px); scroll-margin-top: 30px; }
 .landing-kicker { display: flex; align-items: center; gap: 10px; color: #d8e9ff; font-size: .72rem; font-weight: 750; letter-spacing: .16em; }
 .landing-kicker span, .landing-location span { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: #78c5ff; box-shadow: 0 0 14px rgb(120 197 255 / 70%); }
@@ -107,7 +104,6 @@ body { margin: 0; }
 
 @media (max-width: 1080px) {
     .auth-shell { grid-template-columns: minmax(0, 1fr) minmax(380px, 430px); gap: 28px; padding-inline: 32px; }
-    .landing-nav { gap: 17px; }
     .landing-copy h1 { font-size: clamp(2.65rem, 5vw, 3.6rem); }
     .landing-feature { gap: 8px; padding: 12px 9px; }
     .feature-icon { width: 31px; height: 31px; }
@@ -133,8 +129,6 @@ body { margin: 0; }
     .landing-brand { gap: 8px; }
     .brand-image-wrap { width: 47px; height: 36px; }
     .landing-brand-name { font-size: 1.02rem; }
-    .landing-nav { gap: 11px; }
-    .landing-nav a { font-size: .72rem; }
     .landing-kicker { font-size: .59rem; letter-spacing: .12em; }
     .landing-copy { margin-top: 22px; }
     .landing-copy h1 { margin-top: 13px; font-size: clamp(2rem, 9.5vw, 2.8rem); }
