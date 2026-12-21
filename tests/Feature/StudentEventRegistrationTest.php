@@ -84,17 +84,21 @@ class StudentEventRegistrationTest extends TestCase
         $this->assertDatabaseMissing('event_registrations', ['id' => $registration->id]);
     }
 
-    public function test_student_can_see_event_details_in_their_registration_list(): void
+    public function test_student_can_see_event_details_only_on_the_registration_details_page(): void
     {
         $student = $this->createStudent();
-        $this->createRegistration($student, [
+        $registration = $this->createRegistration($student, [
             'event_details' => 'A workshop with talks and hands-on group activities.',
         ]);
 
         $response = $this->actingAs($student)->get(route('student.registrations.index'));
 
         $response->assertOk();
-        $response->assertSee('A workshop with talks and hands-on group activities.');
+        $response->assertDontSee('A workshop with talks and hands-on group activities.');
+
+        $this->get(route('student.registrations.show', $registration))
+            ->assertOk()
+            ->assertSee('A workshop with talks and hands-on group activities.');
     }
 
     public function test_student_cannot_edit_another_students_registration(): void
@@ -182,6 +186,80 @@ class StudentEventRegistrationTest extends TestCase
 
         $response->assertRedirect(route('student.home'));
         $this->get(route('student.home'))->assertOk();
+    }
+
+    public function test_student_cannot_view_or_update_another_students_registration(): void
+    {
+        $student = $this->createStudent();
+        $registration = $this->createRegistration($this->createStudent());
+
+        $this->actingAs($student)->get(route('student.registrations.show', $registration))->assertNotFound();
+        $this->put(route('student.registrations.update', $registration), [
+            'event_name' => 'Changed event',
+            'event_details' => 'Changed details',
+            'registration_date' => '2026-12-21',
+            'participant_name' => 'Another participant',
+        ])->assertNotFound();
+
+        $this->assertDatabaseHas('event_registrations', [
+            'id' => $registration->id,
+            'event_name' => 'Campus Innovation Day',
+        ]);
+    }
+
+    public function test_student_cannot_set_a_registration_status_in_the_request(): void
+    {
+        $student = $this->createStudent();
+
+        $this->actingAs($student)->post(route('student.registrations.store'), [
+            'event_name' => 'Campus Innovation Day',
+            'event_details' => 'A campus showcase.',
+            'registration_date' => '2026-12-20',
+            'participant_name' => 'Aina Rahman',
+            'status' => 'Approved',
+            'reviewed_by' => 1,
+        ])->assertRedirect(route('student.registrations.index'));
+
+        $this->assertDatabaseHas('event_registrations', [
+            'user_id' => $student->id,
+            'status' => 'Pending',
+            'reviewed_by' => null,
+        ]);
+    }
+
+    public function test_student_cannot_submit_an_invalid_date_or_participant_email(): void
+    {
+        $student = $this->createStudent();
+
+        $this->actingAs($student)->from(route('student.registrations.create'))
+            ->post(route('student.registrations.store'), [
+                'event_name' => 'Campus Innovation Day',
+                'event_details' => 'A campus showcase.',
+                'registration_date' => 'invalid date',
+                'participant_name' => 'Aina Rahman',
+                'participant_email' => 'invalid-email',
+            ])->assertSessionHasErrors(['registration_date', 'participant_email']);
+
+        $this->assertDatabaseCount('event_registrations', 0);
+    }
+
+    public function test_student_cannot_open_the_edit_form_after_review(): void
+    {
+        $student = $this->createStudent();
+        $registration = $this->createRegistration($student, ['status' => 'Approved']);
+
+        $this->actingAs($student)->get(route('student.registrations.edit', $registration))->assertNotFound();
+    }
+
+    public function test_student_dashboard_counts_only_their_own_registrations(): void
+    {
+        $student = $this->createStudent();
+        $this->createRegistration($student);
+        $this->createRegistration($this->createStudent());
+
+        $this->actingAs($student)->get(route('student.home'))
+            ->assertOk()
+            ->assertViewHas('registrationCounts', fn ($counts): bool => $counts->get('Pending') === 1 && $counts->sum() === 1);
     }
 
     private function createStudent(): User

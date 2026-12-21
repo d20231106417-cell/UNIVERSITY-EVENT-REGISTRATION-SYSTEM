@@ -20,6 +20,8 @@
             <a href="{{ route($homeRoute) }}" class="flex items-center gap-3 rounded-xl bg-white/12 px-3 py-3 text-sm font-semibold text-white"><span class="nav-icon" aria-hidden="true">⌂</span> Dashboard</a>
             @if (auth()->user()->role === 'student')
                 <a href="{{ route('student.registrations.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"><span class="nav-icon" aria-hidden="true">▤</span> My registrations</a>
+            @elseif (auth()->user()->role === 'admin')
+                <a href="{{ route('admin.registrations.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-blue-100 transition hover:bg-white/10 hover:text-white"><span class="nav-icon" aria-hidden="true">▤</span> Registration reviews</a>
             @endif
         </nav>
         <div class="mt-auto rounded-2xl border border-white/10 bg-white/5 p-4">

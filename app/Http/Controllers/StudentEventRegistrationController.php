@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\EventRegistration;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -63,7 +64,8 @@ class StudentEventRegistrationController extends Controller
     public function update(Request $request, int $registration): RedirectResponse
     {
         $validated = $this->validatedRegistration($request);
-        $this->pendingRegistration($registration)->update($validated);
+        $updated = $this->pendingRegistrations()->whereKey($registration)->update($validated);
+        abort_unless($updated === 1, 404);
 
         return redirect()->route('student.registrations.index')
             ->with('status', 'Pending event registration updated successfully.');
@@ -71,14 +73,15 @@ class StudentEventRegistrationController extends Controller
 
     public function destroy(int $registration): RedirectResponse
     {
-        $this->pendingRegistration($registration)->delete();
+        $deleted = $this->pendingRegistrations()->whereKey($registration)->delete();
+        abort_unless($deleted === 1, 404);
 
         return redirect()->route('student.registrations.index')
             ->with('status', 'Pending event registration deleted successfully.');
     }
 
     /**
-     * @return array{event_name: string, registration_date: string, participant_name: string, participant_student_id: ?string, participant_email: ?string, participant_phone: ?string}
+     * @return array{event_name: string, event_details: string, registration_date: string, participant_name: string, participant_student_id: ?string, participant_email: ?string, participant_phone: ?string}
      */
     private function validatedRegistration(Request $request): array
     {
@@ -95,12 +98,14 @@ class StudentEventRegistrationController extends Controller
 
     private function pendingRegistration(int $registration): EventRegistration
     {
+        return $this->pendingRegistrations()->whereKey($registration)->firstOrFail();
+    }
+
+    private function pendingRegistrations(): HasMany
+    {
         /** @var User $student */
         $student = auth()->user();
 
-        return $student->eventRegistrations()
-            ->whereKey($registration)
-            ->where('status', 'Pending')
-            ->firstOrFail();
+        return $student->eventRegistrations()->where('status', 'Pending');
     }
 }

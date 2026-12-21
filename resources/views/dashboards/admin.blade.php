@@ -5,7 +5,7 @@
 @section('content')
 <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
     <div><p class="text-sm font-semibold text-blue-700">ORGANISER WORKSPACE</p><h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Welcome back, {{ auth()->user()->name }}</h1><p class="mt-2 text-sm text-slate-500">A clear overview of campus event registrations.</p></div>
-    <span class="inline-flex w-fit items-center gap-2 rounded-full bg-violet-50 px-3.5 py-2 text-sm font-semibold text-violet-800"><span class="h-2 w-2 rounded-full bg-violet-500"></span> Administrator</span>
+    <a href="{{ route('admin.registrations.index') }}" class="w-fit rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-800">Review registrations</a>
 </div>
 
 <section class="admin-banner relative overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:p-10"><div class="relative z-10 max-w-xl"><p class="text-xs font-bold tracking-[.16em] text-cyan-200">UNIVENTS OVERVIEW</p><h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Keep every campus event in view.</h2><p class="mt-3 max-w-lg text-sm leading-6 text-blue-100/80">Registration activity and review workload are summarised below.</p></div><div class="banner-orbit" aria-hidden="true"><span></span><i></i><b></b></div></section>
@@ -18,6 +18,7 @@
 
 <section class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[.02]">
     <div class="flex items-center justify-between border-b border-slate-100 px-5 py-5 sm:px-7"><div><h2 class="font-bold text-slate-900">Recent registrations</h2><p class="mt-1 text-sm text-slate-500">Latest requests submitted by students.</p></div><span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">{{ $pendingCount }} pending</span></div>
+    <div class="border-b border-slate-100 px-6 py-3"><a href="{{ route('admin.registrations.index') }}" class="text-sm font-semibold text-blue-700 hover:underline">View all registrations →</a></div>
     @if ($recentRegistrations->isEmpty())
         <div class="px-6 py-14 text-center"><span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-xl text-blue-700" aria-hidden="true">▤</span><h3 class="mt-4 font-semibold text-slate-800">No registrations to review yet</h3><p class="mx-auto mt-1 max-w-sm text-sm leading-6 text-slate-500">New student requests will appear here with their current review status.</p></div>
     @else

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminEventRegistrationController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
@@ -36,4 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/home', [DashboardController::class, 'admin'])
         ->middleware('role:admin')
         ->name('admin.home');
+
+    Route::resource('admin/registrations', AdminEventRegistrationController::class)
+        ->only(['index', 'show', 'update'])
+        ->middleware('role:admin')
+        ->names('admin.registrations');
 });

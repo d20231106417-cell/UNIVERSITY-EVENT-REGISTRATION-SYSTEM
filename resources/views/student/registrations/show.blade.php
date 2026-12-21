@@ -25,6 +25,13 @@
     </section>
 </div>
 
+@if ($registration->status !== 'Pending' && $registration->decision_note)
+    <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Administrator note</h2>
+        <p class="mt-3 whitespace-pre-line break-words text-sm text-slate-600">{{ $registration->decision_note }}</p>
+    </section>
+@endif
+
 <div class="mt-6 flex flex-wrap gap-3">
     @if ($registration->status === 'Pending')
         <a href="{{ route('student.registrations.edit', $registration) }}" class="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800">Edit registration</a>
